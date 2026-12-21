@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "column_desk",
+  "front_man": "column_desk_lead",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

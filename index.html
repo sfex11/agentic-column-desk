@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Open Agentic Columnist Desk: score column ideas against a public column constitution rubric, curate a shortlist and lock draft cards.">
+    <title>Open Agentic Columnist Desk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Open Agentic <span>Columnist Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#rubric">Rubric</a>
+        <a href="#topics">Topics</a>
+        <a href="#shortlist">Shortlist</a>
+        <a href="#drafts">Draft cards</a>
+        <a href="#assistant">Ask the desk</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="welcome">
+        <p class="eyebrow">column_desk network · led by column_desk_lead</p>
+        <h1 id="welcome">A public desk for column ideas, scored in the open.</h1>
+        <p id="about">The Open Agentic Columnist Desk applies one written column constitution to every idea: evidence, counterargument, originality and reader stake.
+          Score a candidate topic, keep a shortlist of picks, and lock a draft card once the thesis holds up.</p>
+        <p id="demo-note" class="note">Demo desk: scorecards, the shortlist and draft cards are kept in this page until you refresh it. Nothing is published or emailed.</p>
+        <div class="hero-actions">
+          <a class="button-link" href="#topics">Browse the candidate topics</a>
+          <a class="button-link secondary" href="#assistant">Ask the desk assistant</a>
+        </div>
+      </section>
+
+      <section id="rubric" class="panel-section" aria-labelledby="rubric-heading">
+        <div class="section-head">
+          <h2 id="rubric-heading">The column constitution rubric</h2>
+          <p id="scoring-note" class="note">Every pillar lists its checks and points. A scorecard is always read straight from the idea's own record: evidence items, counterpoints and overlap with earlier columns. The same idea always earns the same score.</p>
+        </div>
+        <div id="rubric-list" class="pillar-grid"></div>
+
+        <form id="score-form" class="desk-form inline-form" novalidate>
+          <label for="score-topicId">Score a topic</label>
+          <select id="score-topicId"></select>
+          <button type="submit">Score with rubric</button>
+          <p id="score-error" class="field-error" role="alert" hidden></p>
+        </form>
+        <div id="scorecard" class="scorecard" aria-live="polite"></div>
+      </section>
+
+      <section id="topics" class="panel-section" aria-labelledby="topics-heading">
+        <div class="section-head">
+          <h2 id="topics-heading">Candidate topics</h2>
+          <p class="note">Each card carries the idea's record: its angle, the evidence behind it, its counterpoints and any overlap with columns the desk has already run.</p>
+        </div>
+        <div id="topic-list" class="topic-list"></div>
+      </section>
+
+      <div class="two-col">
+        <section id="shortlist" class="panel-section" aria-labelledby="shortlist-heading">
+          <div class="section-head">
+            <h2 id="shortlist-heading">Curated shortlist</h2>
+            <p class="note">Topics the desk is holding for a draft card. <span id="shortlist-count" class="count">0 on the shortlist</span></p>
+          </div>
+          <p id="shortlist-rules" class="note small">A topic gets one place on the shortlist, with an optional note of up to 120 characters. A shortlist holds at most 12 topics.</p>
+          <div id="shortlist-list" class="shortlist"></div>
+          <form id="shortlist-form" class="desk-form" novalidate>
+            <label for="shortlist-topicId">Add a topic</label>
+            <select id="shortlist-topicId"></select>
+            <label for="shortlist-note">Note (optional)</label>
+            <input id="shortlist-note" maxlength="400" placeholder="Why hold this one?">
+            <button type="submit">Add to shortlist</button>
+            <p id="shortlist-error" class="field-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section id="drafts" class="panel-section" aria-labelledby="drafts-heading">
+          <div class="section-head">
+            <h2 id="drafts-heading">Draft cards</h2>
+            <p id="drafting-note" class="note">A draft card is locked for a shortlisted topic with one written thesis. Locking it cannot be undone on this page, so the desk asks you to confirm the card first.</p>
+          </div>
+          <div id="latest-draft" class="latest-draft" aria-live="polite"></div>
+          <form id="draft-form" class="desk-form" novalidate>
+            <label for="draft-topicId">Shortlisted topic</label>
+            <select id="draft-topicId"></select>
+            <label for="draft-thesis">Thesis (20 to 240 characters)</label>
+            <textarea id="draft-thesis" rows="3" maxlength="400" placeholder="The one claim the column will defend in its first paragraph."></textarea>
+            <button type="submit">Lock draft card</button>
+            <p id="draft-error" class="field-error" role="alert" hidden></p>
+          </form>
+          <div id="draft-list" class="draft-list"></div>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Open Agentic Columnist Desk</h2>
+        <p>The assistant can explain the rubric, score a candidate topic, keep the shortlist, list the curated picks and lock a draft card after you confirm it.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer>
+      <p id="contact">Open Agentic Columnist Desk · column_desk network · <a href="mailto:desk@agentic-column-desk.example">desk@agentic-column-desk.example</a></p>
+      <p class="note">An open agentic website: this folder holds its manifest, network file and browser runtime.</p>
+    </footer>
+  </body>
+</html>

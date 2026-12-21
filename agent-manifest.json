@@ -1,0 +1,83 @@
+{
+  "brand": "Open Agentic Columnist Desk Assistant",
+  "networks": [
+    {
+      "name": "column_desk",
+      "front_man": "column_desk_lead",
+      "hocon": "./column_desk.network.json",
+      "description": "Ask about the column constitution rubric, score candidate topics, curate a shortlist and lock draft cards.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What does the column constitution rubric check, and how is the total scored?",
+        "Which topics are on the desk's curated picks list right now?",
+        "Score the topic c-token-bill against the rubric and tell me what gaps are left.",
+        "Add the topic c-eval-farm to the shortlist with a note to verify the grader pay data.",
+        "Add the topic c-voice-edit to the shortlist, then lock a draft card for it with the thesis 'Name the people behind the rubric before trusting the ranking they produce.'",
+        "Can you publish a locked draft card straight to our column CMS, or email it to my editor?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "column_desk",
+    "front_man": "column_desk_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7c2d12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "column_desk",
+        "front_man": "column_desk_lead",
+        "aliases": [
+          "column_desk",
+          "column_desk_lead"
+        ],
+        "url": "column_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "get_rubric_rules",
+      "list_curated_picks",
+      "evaluate_topic",
+      "add_to_shortlist",
+      "remove_from_shortlist",
+      "create_draft_card"
+    ]
+  }
+}
