@@ -69,9 +69,9 @@ Edited files. Each one has a line near its top saying that it was changed:
   region an account can be in, and where they work Otari is not also listed with the
   other providers. For an otari.ai key it links to the keys page on
   otari.ai.
-  The Google AI Studio model is `models/gemini-3.8-flash`, the name Google's model
+  The Google AI Studio model is `models/gemini-4-hydrogen`, the name Google's model
   list uses. The panel's model check ignores that prefix on the list (`model.js`), so
-  `gemini-3.8-flash` passes too. A Google key may start with `AIza` or with `AQ.`, the
+  `gemini-4-hydrogen` passes too. A Google key may start with `AIza` or with `AQ.`, the
   format AI Studio now creates. The panel also has a Connect with
   OpenRouter button and recognizes OpenRouter keys, which start with `sk-or-`. Where the
   button cannot work, OpenRouter is listed with the other providers instead. For an

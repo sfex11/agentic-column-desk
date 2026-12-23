@@ -10,7 +10,10 @@ directly, or talk to the assistant embedded in the page. The assistant runs in t
 browser on the visitor's own model key.
 
 - **Live site:** https://sfex11.github.io/agentic-column-desk/
-- **Network URL:** https://sfex11.github.io/agentic-column-desk/column_desk
+- **Manifest:** https://sfex11.github.io/agentic-column-desk/agent-manifest.json
+- **Network URL (not a page):** the `column_desk` network in that folder. Other agent sites
+  address it as the folder URL plus `/column_desk`; the runtime reads its files from the
+  folder, and only the page and the JSON files open in a browser.
 - **Caller site (partner):** [Open Agentic Crew Research Hub](https://daegu-agent-crew.github.io/agentic-crew-research/)
   (`Daegu-Agent-Crew/agentic-crew-research`), which calls this desk after the visitor agrees on a
   consent card.

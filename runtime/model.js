@@ -28,8 +28,8 @@ export function isPlaceholderModel(model) {
 /**
  * Return whether a provider's model list includes a model.
  *
- * A "models/" prefix on a list entry is ignored, so "gemini-3.8-flash" matches Google's
- * "models/gemini-3.8-flash". A model typed with the prefix must match an entry exactly,
+ * A "models/" prefix on a list entry is ignored, so "gemini-4-hydrogen" matches Google's
+ * "models/gemini-4-hydrogen". A model typed with the prefix must match an entry exactly,
  * so a provider whose list has no prefix still rejects it.
  *
  * :param model: The model the visitor or the site chose.
